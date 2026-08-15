@@ -115,12 +115,12 @@ export default function Contact() {
               href={mailtoHref}
               {...umamiEventProps(CONTACT.emailAnalyticsEvent)}
               className={cn(
-                'mt-8 inline-flex items-center gap-2 font-sans text-[0.95rem] font-medium text-ink underline decoration-ink/30 underline-offset-4',
-                'transition-[color,decoration-color] duration-200 hover:text-accent hover:decoration-accent',
-                'focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-page focus-visible:outline-none',
+                'mt-8 inline-flex items-center gap-2.5 rounded-full border-2 border-accent/20 bg-accent/[0.07] px-5 py-2.5 font-sans text-[0.95rem] font-semibold text-accent',
+                'transition-all duration-300 hover:border-accent/40 hover:bg-accent/[0.13] hover:shadow-[0_4px_20px_rgba(var(--color-accent-rgb,0,0,0),0.15)]',
+                'focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-page focus-visible:outline-none',
               )}
             >
-              <Mail className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+              <Mail className="size-[1.1rem] shrink-0" strokeWidth={2} aria-hidden />
               {CONTACT.email}
             </a>
           </motion.div>

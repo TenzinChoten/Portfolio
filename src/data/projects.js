@@ -5,6 +5,22 @@ export const PROJECTS = {
     'Full stack applications built end to end — from backend architecture and APIs to responsive web and mobile experiences.',
   items: [
     {
+      id: 'khorlo',
+      title: 'Khorlo',
+      description:
+        'Built a full-stack creator platform empowering the next generation of independent creators to turn their genuine passions into something real. Developed a complete payment system for creator monetization, secure authentication and login flows, and a modern, responsive user experience designed to help creators launch, grow, and sustain their work independently.',
+      tags: [
+        'Next.js',
+        'Authentication',
+        'Payment Integration',
+        'Creator Economy',
+        'Full Stack',
+        'REST API',
+        'Database Design',
+      ],
+      href: 'https://khorlo.vercel.app/',
+    },
+    {
       id: 'tlcm',
       title: 'TLCM (Tibetan Library & Catalogue Management)',
       description:
