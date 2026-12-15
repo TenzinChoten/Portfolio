@@ -8,8 +8,9 @@ export const HERO = {
     highlight: 'ideas',
     line3: 'technology',
   },
+  // [Reason] Hero copy matches the project mix: web, iOS, desktop, and full-stack backends.
   description:
-    'Software Engineer passionate about turning ideas into powerful digital experiences. I build modern apps and websites with clean design, scalable architecture, and real-world impact.',
+    'Software Engineer building full-stack products — Next.js and React sites, Swift on iOS, Electron desktop apps, and APIs with auth, payments, and deployment. Clean design, solid architecture, shipped work.',
   ctas: [
     {
       id: 'contact',

@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { PROJECTS } from '../../data/projects'
 import { heroItem } from '../../animations/hero'
 import { cn } from '../../utils/cn'
+import { umamiEventProps } from '../../utils/analytics'
 
 const SECTION_INSET = 'px-6 sm:px-10 lg:px-14 xl:px-16'
 
@@ -14,7 +15,29 @@ function ProjectTag({ label }) {
   )
 }
 
-function ProjectCard({ title, description, tags, href }) {
+function ProjectOutboundLink({ label, href, analyticsEvent }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      {...umamiEventProps(analyticsEvent)}
+      className="group inline-flex items-center gap-1.5 font-sans text-[0.82rem] font-semibold text-ink transition-[gap] duration-200 hover:gap-2.5"
+    >
+      {label}
+      <ArrowRight className="size-3.5" strokeWidth={2.5} aria-hidden />
+    </a>
+  )
+}
+
+function ProjectCard({ title, description, tags, href, analyticsEvent, links }) {
+  // [Reason] Support multiple outbound links (e.g. site + App Store) while keeping single-link projects unchanged.
+  const outboundLinks =
+    links?.length > 0
+      ? links
+      : href
+        ? [{ label: 'View Project', href, analyticsEvent }]
+        : []
   return (
     <article
       className={cn(
@@ -35,16 +58,17 @@ function ProjectCard({ title, description, tags, href }) {
             <ProjectTag key={tag} label={tag} />
           ))}
         </div>
-        {href ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 group inline-flex items-center gap-1.5 font-sans text-[0.82rem] font-semibold text-ink transition-[gap] duration-200 hover:gap-2.5"
-          >
-            View Project
-            <ArrowRight className="size-3.5" strokeWidth={2.5} aria-hidden />
-          </a>
+        {outboundLinks.length > 0 ? (
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {outboundLinks.map((link) => (
+              <ProjectOutboundLink
+                key={`${link.label}-${link.href}`}
+                label={link.label}
+                href={link.href}
+                analyticsEvent={link.analyticsEvent}
+              />
+            ))}
+          </div>
         ) : null}
       </div>
     </article>
@@ -75,9 +99,6 @@ export default function Projects() {
             viewport={{ once: true, margin: '-80px' }}
             variants={heroItem}
           >
-            <p className="mb-2 font-sans text-[0.75rem] font-semibold tracking-[0.1em] text-ink-muted uppercase">
-              {PROJECTS.label}
-            </p>
             <h2
               id="projects-title"
               className="font-display text-[clamp(1.8rem,3vw,2.5rem)] font-bold tracking-[-0.02em] text-ink"
@@ -105,6 +126,8 @@ export default function Projects() {
                   description={item.description}
                   tags={item.tags}
                   href={item.href}
+                  analyticsEvent={item.analyticsEvent}
+                  links={item.links}
                 />
               </motion.div>
             ))}

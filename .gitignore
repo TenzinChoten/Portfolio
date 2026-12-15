@@ -8,6 +8,9 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+# [Reason] Ignore local shallow clones used only to read external project copy.
+.camy-web-source
+.caption-studio-inspect
 dist
 dist-ssr
 *.local

@@ -1,8 +1,9 @@
 export const EXPERIENCE = {
   label: "Where I've Worked",
   title: 'Experience',
+  // [Reason] Experience headline aligned with project themes (platforms, APIs, mobile release).
   headline:
-    'Worked on enterprise systems, scalable backend architectures, modern web applications, and mobile platforms across full stack development and infrastructure support.',
+    'Enterprise infrastructure at TCS; at Monlam, full-stack web platforms, Laravel and React systems, Tibetan-language tooling, and mobile store releases — the same breadth as the projects below.',
   items: [
     {
       id: 'tcs',
@@ -24,13 +25,19 @@ export const EXPERIENCE = {
       company: 'Monlam Tibetan IT Research Center',
       role: 'Full Stack Developer',
       paragraphs: [
-        'Developed and maintained scalable web applications and backend systems using Django and Django REST Framework. Worked on database architecture, API development, frontend integration, and full stack application workflows for modern digital platforms.',
+        'Built and maintained full-stack products: TLCM (Laravel, Filament, React), Apex Gym (Next.js and Laravel memberships), and Pecha STT (Next.js, Prisma, PostgreSQL) for Tibetan speech-data workflows — plus backend migration from Django to Laravel where clients required it.',
+        'Owned mobile release operations end to end: App Store and Google Play submissions, policy compliance, and coordinating fixes until builds shipped — alongside API design, auth integrations, and frontend performance on production web apps.',
       ],
       tags: [
-        'Django',
-        'Django REST Framework',
+        'Next.js',
+        'Laravel',
+        'React',
         'PostgreSQL',
-        'API Development',
+        'Prisma',
+        'REST APIs',
+        'Backend Migration',
+        'App Store',
+        'Google Play',
         'Full Stack Development',
       ],
     },
